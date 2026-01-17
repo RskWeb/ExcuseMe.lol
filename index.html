@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExcuseMe.lol - Rate The Worst Excuses</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f0f1e;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-lie {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.15);
+            font-size: 1.2em;
+            font-style: italic;
+            white-space: nowrap;
+            animation: floatUp linear infinite;
+            text-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(-5deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(50px) rotate(5deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-lie:nth-child(1) { left: 5%; animation-duration: 20s; animation-delay: 0s; }
+        .floating-lie:nth-child(2) { left: 15%; animation-duration: 25s; animation-delay: 3s; font-size: 1em; }
+        .floating-lie:nth-child(3) { left: 30%; animation-duration: 18s; animation-delay: 7s; font-size: 1.3em; }
+        .floating-lie:nth-child(4) { left: 45%; animation-duration: 22s; animation-delay: 2s; }
+        .floating-lie:nth-child(5) { left: 60%; animation-duration: 19s; animation-delay: 5s; font-size: 1.1em; }
+        .floating-lie:nth-child(6) { left: 75%; animation-duration: 24s; animation-delay: 9s; }
+        .floating-lie:nth-child(7) { left: 85%; animation-duration: 21s; animation-delay: 4s; font-size: 0.95em; }
+        .floating-lie:nth-child(8) { left: 92%; animation-duration: 23s; animation-delay: 8s; }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(102, 126, 234, 0.5);
+        }
+
+        .tagline {
+            font-size: 1.2em;
+            opacity: 0.9;
+            color: #a0a0ff;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            background: white;
+            color: #667eea;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .primary-btn {
+            background: #ffd700;
+            color: #333;
+        }
+
+        .excuse-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+
+        .excuse-text {
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .excuse-meta {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 8px 15px;
+            background: #f0f0f0;
+            border-radius: 20px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .rating-section {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .rating-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px;
+            font-size: 1em;
+            background: #f8f8f8;
+            color: #333;
+            border: 2px solid #ddd;
+        }
+
+        .rating-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .rating-btn.voted {
+            border-color: #667eea;
+            background: #e8ebfc;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #f0f0f0;
+            font-size: 0.95em;
+            color: #666;
+        }
+
+        .judge-comment {
+            background: #fff9e6;
+            border-left: 4px solid #ffd700;
+            padding: 15px;
+            margin-top: 15px;
+            font-style: italic;
+            color: #666;
+        }
+
+        /* Reply System */
+        .replies-section {
+            margin-top: 20px;
+        }
+
+        .add-reply-btn {
+            background: none;
+            border: none;
+            color: #667eea;
+            cursor: pointer;
+            padding: 8px 0;
+            font-size: 1em;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .add-reply-btn:hover {
+            text-decoration: underline;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .reply-input-box {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8f8f8;
+            border-radius: 8px;
+        }
+
+        .reply-input-box.show {
+            display: block;
+        }
+
+        .reply-textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 80px;
+            margin-bottom: 10px;
+        }
+
+        .reply-submit-btn {
+            padding: 10px 20px;
+            font-size: 0.95em;
+            background: #667eea;
+            color: white;
+            margin-right: 10px;
+        }
+
+        .reply-cancel-btn {
+            padding: 10px 20px;
+            font-size: 0.95em;
+            background: #ddd;
+            color: #666;
+        }
+
+        .replies-list {
+            margin-top: 15px;
+        }
+
+        .reply-item {
+            background: #f8f8f8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 3px solid #667eea;
+        }
+
+        .reply-text {
+            color: #333;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .reply-time {
+            font-size: 0.85em;
+            color: #999;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .modal h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .tag-selector {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .tag-option {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            background: white;
+        }
+
+        .tag-option.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .close-btn {
+            background: #ddd;
+            color: #666;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        .tab {
+            padding: 10px 25px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .tab.active {
+            background: white;
+            color: #667eea;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .excuse-text {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="floating-lie">"My alarm didn't go off..."</div>
+        <div class="floating-lie">"Traffic was insane"</div>
+        <div class="floating-lie">"I forgot my phone at home"</div>
+        <div class="floating-lie">"My dog ate my homework"</div>
+        <div class="floating-lie">"I thought it was tomorrow"</div>
+        <div class="floating-lie">"My car wouldn't start"</div>
+        <div class="floating-lie">"I was stuck in a meeting"</div>
+        <div class="floating-lie">"WiFi was down all day"</div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>💬 ExcuseMe.lol</h1>
+            <p class="tagline">Where bad excuses go to get judged</p>
+        </header>
+
+        <div class="action-buttons">
+            <button class="primary-btn" onclick="openSubmitModal()">Submit Your Excuse</button>
+            <button onclick="randomExcuse()">🎲 Use This Excuse?</button>
+            <button onclick="generateMashup()">🔥 Generate Mashup</button>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('all', event)">All Excuses</button>
+            <button class="tab" onclick="switchTab('fame', event)">🏆 Hall of Fame</button>
+            <button class="tab" onclick="switchTab('shame', event)">💀 Hall of Shame</button>
+        </div>
+
+        <div id="excuses-container"></div>
+    </div>
+
+    <!-- Submit Modal -->
+    <div id="submitModal" class="modal">
+        <div class="modal-content">
+            <h2>Submit Your Excuse</h2>
+            <textarea id="excuseInput" placeholder="Sorry I'm late, my cat hid my keys in the freezer..."></textarea>
+            
+            <div class="tag-selector" id="tagSelector">
+                <div class="tag-option" onclick="toggleTag(this, 'Work')">Work</div>
+                <div class="tag-option" onclick="toggleTag(this, 'School')">School</div>
+                <div class="tag-option" onclick="toggleTag(this, 'Dating')">Dating</div>
+                <div class="tag-option" onclick="toggleTag(this, 'Family')">Family</div>
+                <div class="tag-option" onclick="toggleTag(this, 'Criminally Bad')">Criminally Bad</div>
+            </div>
+            
+            <button onclick="submitExcuse()" class="primary-btn" style="width: 100%; margin-bottom: 10px;">Submit</button>
+            <button onclick="closeModal()" class="close-btn" style="width: 100%;">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Random Excuse Modal -->
+    <div id="randomModal" class="modal">
+        <div class="modal-content">
+            <h2>🎲 Your Random Excuse:</h2>
+            <p id="randomExcuseText" style="font-size: 1.3em; margin: 20px 0; color: #333;"></p>
+            <button onclick="closeRandomModal()" class="primary-btn" style="width: 100%;">Use It!</button>
+            <button onclick="randomExcuse()" style="width: 100%; margin-top: 10px;">🔄 Get Another</button>
+        </div>
+    </div>
+
+    <script>
+        let excuses = [
+            {
+                id: 1,
+                text: "Sorry I'm late, my cat hid my keys in the freezer.",
+                tags: ['Work'],
+                believable: 12,
+                creative: 45,
+                chaos: 8,
+                userVote: null,
+                replies: [
+                    { text: "This actually happened to me once 😭", time: "2 hours ago" },
+                    { text: "Your cat is a genius villain", time: "1 hour ago" }
+                ]
+            },
+            {
+                id: 2,
+                text: "I can't come in today, I accidentally superglued my hand to my face while trying to fix my glasses.",
+                tags: ['Work', 'Criminally Bad'],
+                believable: 3,
+                creative: 67,
+                chaos: 89,
+                userVote: null,
+                replies: []
+            },
+            {
+                id: 3,
+                text: "I missed the exam because I was helping an elderly woman chase her escaped parrot through the park for 3 hours.",
+                tags: ['School'],
+                believable: 23,
+                creative: 56,
+                chaos: 15,
+                userVote: null,
+                replies: [
+                    { text: "The parrot's name? Albert Einstein.", time: "3 hours ago" }
+                ]
+            },
+            {
+                id: 4,
+                text: "Can't make dinner tonight, I need to attend an emergency meeting about my fantasy football league.",
+                tags: ['Dating'],
+                believable: 5,
+                creative: 12,
+                chaos: 78,
+                userVote: null,
+                replies: []
+            }
+        ];
+
+        let nextId = 5;
+        let currentTab = 'all';
+        let selectedTags = [];
+
+        const judgeComments = [
+            "HR would not survive this.",
+            "This excuse works only if Mercury is in retrograde.",
+            "Nice try, but no.",
+            "I've heard worse... barely.",
+            "This is either genius or insanity.",
+            "Your mom wouldn't even believe this.",
+            "This excuse is a work of art.",
+            "Absolutely unhinged. Respect.",
+            "This is why trust issues exist.",
+            "I'm calling the police."
+        ];
+
+        function renderExcuses() {
+            const container = document.getElementById('excuses-container');
+            let filteredExcuses = [...excuses];
+
+            if (currentTab === 'fame') {
+                filteredExcuses = filteredExcuses
+                    .sort((a, b) => (b.believable + b.creative) - (a.believable + a.creative))
+                    .slice(0, 5);
+            } else if (currentTab === 'shame') {
+                filteredExcuses = filteredExcuses
+                    .sort((a, b) => b.chaos - a.chaos)
+                    .slice(0, 5);
+            }
+
+            if (filteredExcuses.length === 0) {
+                container.innerHTML = '<div class="empty-state">No excuses yet. Be the first! 🎭</div>';
+                return;
+            }
+
+            container.innerHTML = filteredExcuses.map(excuse => `
+                <div class="excuse-card">
+                    <div class="excuse-text">"${excuse.text}"</div>
+                    <div class="excuse-meta">
+                        ${excuse.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                    </div>
+                    <div class="rating-section">
+                        <button class="rating-btn ${excuse.userVote === 'believable' ? 'voted' : ''}" 
+                                onclick="vote(${excuse.id}, 'believable')">
+                            🧠 Believable (${excuse.believable})
+                        </button>
+                        <button class="rating-btn ${excuse.userVote === 'creative' ? 'voted' : ''}" 
+                                onclick="vote(${excuse.id}, 'creative')">
+                            🎭 Creative (${excuse.creative})
+                        </button>
+                        <button class="rating-btn ${excuse.userVote === 'chaos' ? 'voted' : ''}" 
+                                onclick="vote(${excuse.id}, 'chaos')">
+                            🚩 Absolutely Not (${excuse.chaos})
+                        </button>
+                    </div>
+                    <div class="stats">
+                        <span>⭐ Score: ${excuse.believable + excuse.creative - excuse.chaos}</span>
+                        <span>💬 ${excuse.replies.length} ${excuse.replies.length === 1 ? 'reply' : 'replies'}</span>
+                    </div>
+                    <div class="judge-comment">
+                        "${judgeComments[excuse.id % judgeComments.length]}"
+                    </div>
+                    
+                    <div class="replies-section">
+                        <button class="add-reply-btn" onclick="toggleReplyBox(${excuse.id})">
+                            💬 Add a reply
+                        </button>
+                        
+                        <div id="reply-box-${excuse.id}" class="reply-input-box">
+                            <textarea id="reply-input-${excuse.id}" class="reply-textarea" placeholder="Add your thoughts..."></textarea>
+                            <button class="reply-submit-btn" onclick="submitReply(${excuse.id})">Post Reply</button>
+                            <button class="reply-cancel-btn" onclick="toggleReplyBox(${excuse.id})">Cancel</button>
+                        </div>
+                        
+                        ${excuse.replies.length > 0 ? `
+                            <div class="replies-list">
+                                ${excuse.replies.map(reply => `
+                                    <div class="reply-item">
+                                        <div class="reply-text">${reply.text}</div>
+                                        <div class="reply-time">${reply.time}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function vote(id, type) {
+            const excuse = excuses.find(e => e.id === id);
+            if (!excuse) return;
+
+            if (excuse.userVote === type) {
+                excuse[type]--;
+                excuse.userVote = null;
+            } else {
+                if (excuse.userVote) {
+                    excuse[excuse.userVote]--;
+                }
+                excuse[type]++;
+                excuse.userVote = type;
+            }
+
+            renderExcuses();
+        }
+
+        function toggleReplyBox(excuseId) {
+            const box = document.getElementById(`reply-box-${excuseId}`);
+            if (box) {
+                box.classList.toggle('show');
+            }
+        }
+
+        function submitReply(excuseId) {
+            const input = document.getElementById(`reply-input-${excuseId}`);
+            const text = input.value.trim();
+            
+            if (!text) {
+                alert('Please enter a reply!');
+                return;
+            }
+
+            const excuse = excuses.find(e => e.id === excuseId);
+            if (!excuse) return;
+
+            excuse.replies.push({
+                text: text,
+                time: 'Just now'
+            });
+
+            input.value = '';
+            renderExcuses();
+        }
+
+        function openSubmitModal() {
+            document.getElementById('submitModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('submitModal').classList.remove('active');
+            document.getElementById('excuseInput').value = '';
+            selectedTags = [];
+            document.querySelectorAll('.tag-option').forEach(t => t.classList.remove('selected'));
+        }
+
+        function toggleTag(element, tag) {
+            element.classList.toggle('selected');
+            if (selectedTags.includes(tag)) {
+                selectedTags = selectedTags.filter(t => t !== tag);
+            } else {
+                selectedTags.push(tag);
+            }
+        }
+
+        function submitExcuse() {
+            const text = document.getElementById('excuseInput').value.trim();
+            if (!text) {
+                alert('Please enter an excuse!');
+                return;
+            }
+
+            excuses.unshift({
+                id: nextId++,
+                text: text,
+                tags: selectedTags.length > 0 ? [...selectedTags] : ['Other'],
+                believable: 0,
+                creative: 0,
+                chaos: 0,
+                userVote: null,
+                replies: []
+            });
+
+            closeModal();
+            renderExcuses();
+        }
+
+        function randomExcuse() {
+            const randomIdx = Math.floor(Math.random() * excuses.length);
+            const excuse = excuses[randomIdx];
+            document.getElementById('randomExcuseText').textContent = excuse.text;
+            document.getElementById('randomModal').classList.add('active');
+        }
+
+        function closeRandomModal() {
+            document.getElementById('randomModal').classList.remove('active');
+        }
+
+        function generateMashup() {
+            const words1 = excuses[Math.floor(Math.random() * excuses.length)].text.split(' ');
+            const words2 = excuses[Math.floor(Math.random() * excuses.length)].text.split(' ');
+            
+            const half1 = words1.slice(0, Math.ceil(words1.length / 2)).join(' ');
+            const half2 = words2.slice(Math.ceil(words2.length / 2)).join(' ');
+            
+            const mashup = `${half1} ${half2}`;
+            document.getElementById('randomExcuseText').textContent = mashup;
+            document.getElementById('randomModal').classList.add('active');
+        }
+
+        function switchTab(tab, event) {
+            currentTab = tab;
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            renderExcuses();
+        }
+
+        // Initial render
+        renderExcuses();
+    </script>
+</body>
+</html>
